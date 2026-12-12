@@ -170,6 +170,55 @@ if (esInstalada()) {
   [120, 350, 800, 1600].forEach(ms => setTimeout(ajustarMesaForzada, ms));
 }
 
+/* ================= Compartir La Cabina =================
+   Desde la aplicación instalada (y en navegadores compatibles) abre la
+   hoja de compartir del móvil: WhatsApp, correo, etc., con el enlace
+   público para que quien lo reciba la abra y se la instale. Si el
+   navegador no ofrece compartir, o falla, se copia el enlace y se
+   avisa con «Enlace copiado». Si el usuario cancela la hoja de
+   compartir (AbortError) no se hace nada, en silencio. */
+const URL_CABINA = "https://raulmartinezdiaz81-oss.github.io/La-Cabina/";
+async function copiarEnlaceCabina() {
+  try {
+    await navigator.clipboard.writeText(URL_CABINA);
+    return true;
+  } catch (e) { /* sin permiso de portapapeles: método clásico */ }
+  try {
+    const area = document.createElement("textarea");
+    area.value = URL_CABINA;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, area.value.length);
+    const ok = document.execCommand("copy");
+    area.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+$("#compartirBtn").addEventListener("click", async () => {
+  const datos = {
+    title: "La Cabina",
+    text: "Te comparto La Cabina 🎧 Mi mesa de DJ para el móvil: mezcla tu música descargada o enlaces de YouTube y Spotify en dos bandejas, con marcas rápidas y preescucha en cascos. Ábrela, gírala a horizontal e instálatela como aplicación:",
+    url: URL_CABINA
+  };
+  if (navigator.share && (!navigator.canShare || navigator.canShare(datos))) {
+    try {
+      await navigator.share(datos);
+      return;
+    } catch (e) {
+      if (e && e.name === "AbortError") return; /* canceló: nada, en silencio */
+      /* otro fallo: se cae a copiar el enlace */
+    }
+  }
+  if (await copiarEnlaceCabina()) {
+    toast("Enlace copiado: pégalo en WhatsApp o donde quieras compartir La Cabina");
+  } else {
+    toast("Copia este enlace para compartir La Cabina: " + URL_CABINA);
+  }
+});
+
 /* ================= Service worker: uso sin conexión =================
    Se busca primero sw.js junto a index.html (ámbito de toda la app, como
    al publicarla en la web) y, si no está ahí, assets/sw.js. Si el

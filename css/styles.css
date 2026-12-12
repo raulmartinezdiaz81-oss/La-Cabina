@@ -840,6 +840,11 @@
   .install-btn { border-color: #ff8c1a; color: #fff;
     background: linear-gradient(180deg,#ff9a33,#c65d00); }
   .install-btn[hidden], .musica-btn[hidden], .lib-cerrar[hidden] { display: none; }
+  .compartir-btn { border-color: #ff8c1a; color: #ffb35c; }
+  /* Con «Compartir» la barra lleva un botón más: en la mesa ajustada se
+     aprieta un poco para que siga cabiendo entera en los 960px. */
+  body.mesa-forzada .topbar { gap: 8px; }
+  body.mesa-forzada .topbar .rec-btn { padding: 4px 8px; }
   body { touch-action: manipulation; }
   body.mesa-forzada { overscroll-behavior: none; background: #000; }
   body.mesa-forzada .wrap { max-width: none; padding: 0; }

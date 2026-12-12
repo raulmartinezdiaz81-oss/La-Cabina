@@ -7,7 +7,7 @@
    vista previa todo va dentro de index.html). */
 "use strict";
 
-const VERSION = "la-cabina-v9-2026-12-12-spotify";
+const VERSION = "la-cabina-v10-2026-12-12-compartir";
 const AMBITO = self.registration.scope;
 const RAIZ = AMBITO.endsWith("/assets/")
   ? AMBITO.slice(0, -"assets/".length)
