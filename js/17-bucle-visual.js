@@ -12,14 +12,14 @@ function frame() {
     }
     const p = posOf(d);
     d.els.platter.style.transform = `rotate(${(p / 1.8 * 360) % 360}deg)`;
-    d.els.jogBpm.textContent = d.yt ? "Vídeo" : effBpm(d).toFixed(1).replace(".0", "");
-    d.els.bpm.textContent = d.yt ? "—" : effBpm(d).toFixed(1);
+    d.els.jogBpm.textContent = d.sp ? "Spotify" : d.yt ? "Vídeo" : effBpm(d).toFixed(1).replace(".0", "");
+    d.els.bpm.textContent = (d.yt || d.sp) ? "—" : effBpm(d).toFixed(1);
     d.els.time.textContent = fmtTime(p) + " / " + fmtTime(d.dur);
     d.els.cue.classList.toggle("at-cue", !d.playing && Math.abs(p - d.cuePoint) < .06);
     if (d.playing || d.scrubbing || d.dirtyWave) { drawWave(d); d.dirtyWave = false; }
     /* medidor */
     let level = 0;
-    if (d.yt && d.playing) level = (.42 + .22 * Math.abs(Math.sin(performance.now() / 270))) * d.fader;
+    if ((d.yt || d.sp) && d.playing) level = (.42 + .22 * Math.abs(Math.sin(performance.now() / 270))) * d.fader;
     else if (AC && d.nodes.analyser && d.playing) {
       const arr = new Uint8Array(d.nodes.analyser.fftSize);
       d.nodes.analyser.getByteTimeDomainData(arr);

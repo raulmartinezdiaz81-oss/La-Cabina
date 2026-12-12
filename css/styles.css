@@ -305,6 +305,15 @@
   .yt-box iframe { width:100%; height:168px; display:block; border:0; }
   .yt-note { font-size:11.5px; color:#b9b9c1; background:#17171c; padding:7px 10px; line-height:1.45; }
   .yt-note b { color:#ffb35c; }
+  .sp-row { margin-bottom:10px; }
+  .sp-btn { border-color:#1db954 !important; color:#7be495 !important; }
+  .sp-box { border-color:#1d5c38; }
+  .sp-box iframe { height:152px; }
+  .sp-note b { color:#7be495; }
+  .lib-sp-note { font-size:12.5px; color:#b9b9c1; line-height:1.5; margin:10px 0 0;
+    background:#101a13; border:1px solid #1d5c38; border-radius:9px; padding:8px 11px; }
+  .lib-sp-note b { color:#7be495; }
+  .lib-item .ico.sp { color:#1db954; font-weight:800; }
   .library { margin-top:16px; background:linear-gradient(180deg,#17171c,#101014);
     border:1px solid #2c2c33; border-radius:14px; padding:14px 16px 16px; }
   .library.drop { outline:2px dashed #ff8c1a; outline-offset:-8px; }
@@ -539,8 +548,10 @@
         "modes pads pads" "hint hint hint";
       padding: 8px; align-content: start; }
     .deck-head { grid-area: head; margin: 0; }
-    .yt-row { grid-area: yt; margin: 0; }
-    .yt-box { grid-area: ytbox; margin: 0; }
+    .link-rows { grid-area: yt; display: grid; gap: 4px; }
+    .embed-boxes { grid-area: ytbox; display: grid; gap: 4px; }
+    .yt-row, .sp-row { margin: 0; }
+    .yt-box { margin: 0; }
     .silk-row { display: none; }
     .jog-row { grid-area: main; gap: 6px; }
     .loop-row { grid-area: loop; margin: 0; }
@@ -554,6 +565,7 @@
     .deck-head select, .yt-row input { min-height: 28px; font-size: 11.5px; padding: 3px 7px; }
     .load-btn { min-height: 28px; padding: 4px 8px; font-size: 11px; }
     .yt-box iframe { height: 96px; }
+    .sp-box iframe { height: 110px; }
     .yt-note { font-size: 10.5px; padding: 5px 8px; }
     .jog { --size: min(calc(34vw - 161px), calc(50vw - 269px), 34vh, 164px); }
     .chan .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -650,6 +662,7 @@
     .deck { grid-template-areas: "head head head" "yt yt yt" "ytbox ytbox ytbox"
         "main main transport" "loop loop loop" "modes pads pads"; }
     .jump-row, .transport .cap, .yt-note { display: none; }
+    .sp-box iframe { height: 92px; }
     .deck-head select, .yt-row input, .load-btn { min-height: 26px; }
     .jog { --size: min(calc(34vw - 161px), calc(50vw - 269px), 31vh, 140px); }
     .round-btn { width: clamp(36px,10.5vh,48px); height: clamp(36px,10.5vh,48px); font-size: 15px; }
@@ -699,8 +712,10 @@
         "modes pads pads" "hint hint hint";
       padding: 8px; align-content: start;}
   body.mesa-forzada .deck-head {grid-area: head; margin: 0;}
-  body.mesa-forzada .yt-row {grid-area: yt; margin: 0;}
-  body.mesa-forzada .yt-box {grid-area: ytbox; margin: 0;}
+  body.mesa-forzada .link-rows {grid-area: yt; display: grid; gap: 4px;}
+  body.mesa-forzada .embed-boxes {grid-area: ytbox; display: grid; gap: 4px;}
+  body.mesa-forzada .yt-row, body.mesa-forzada .sp-row {margin: 0;}
+  body.mesa-forzada .yt-box {margin: 0;}
   body.mesa-forzada .silk-row {display: none;}
   body.mesa-forzada .jog-row {grid-area: main; gap: 6px;}
   body.mesa-forzada .loop-row {grid-area: loop; margin: 0;}
@@ -713,6 +728,7 @@
   body.mesa-forzada .deck-head select, body.mesa-forzada .yt-row input {min-height: 28px; font-size: 11.5px; padding: 3px 7px;}
   body.mesa-forzada .load-btn {min-height: 28px; padding: 4px 8px; font-size: 11px;}
   body.mesa-forzada .yt-box iframe {height: 96px;}
+  body.mesa-forzada .sp-box iframe {height: 110px;}
   body.mesa-forzada .yt-note {font-size: 10.5px; padding: 5px 8px;}
   body.mesa-forzada .jog {--size: min(calc(34vw - 161px), calc(50vw - 269px), 34vh, 164px);}
   body.mesa-forzada .chan .lbl {white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}

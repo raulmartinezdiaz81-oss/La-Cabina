@@ -34,6 +34,7 @@ function loadYouTube(d, input, titleOpt) {
   const id = parseYtId(input);
   if (!id) { toast("Ese enlace de YouTube no parece válido"); return; }
   if (d.playing && !d.yt) pause(d);
+  clearSpotify(d);
   stopSource(d);
   d.ytId = id; d.demoId = ""; d.pcm = null; d.buffer = null;
   d.title = titleOpt || ("YouTube · " + id);

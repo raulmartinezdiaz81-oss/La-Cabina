@@ -14,9 +14,10 @@ Controladora DJ web de dos bandejas, estilo DDJ-400, totalmente en castellano y 
   - En un ordenador con dos salidas de audio (tarjeta externa o controladora real): salida de altavoces y de cascos por separado.
 - **Tu música**: carga tus archivos descargados en la biblioteca y asígnalos a la bandeja A o B, con forma de onda y pulsos por minuto estimados. Con archivos propios funciona todo: ecualizador, scratch, tempo, sincronizar y efectos.
 - **Enlaces de YouTube**: pega un enlace y se reproduce con el reproductor oficial de YouTube. Por cómo funciona ese reproductor, ahí solo van reproducir/pausa, buscar, marcas y volumen en la mezcla; no ecualizador, scratch ni tempo, y no se puede mandar a los cascos.
+- **Enlaces de Spotify**: pega un enlace de canción, álbum o lista (`open.spotify.com/…` o `spotify:track:…`) en una bandeja o en «Tu música» y mándalo a la bandeja A o B; suena con el reproductor oficial incrustado de Spotify. **Sin Premium solo suena un avance de unos 30 segundos por canción**, porque así lo limita Spotify en reproductores incrustados (en su aplicación gratuita suena entera con anuncios, pero eso no se puede traer a otra web); con Premium y la sesión iniciada en ese navegador puede sonar entera. Solo va reproducir/pausa: Spotify no deja controlar su volumen desde la mesa (volumen del canal, fundido cruzado y volumen general no le afectan) y no hay ecualizador, tempo, scratch, marcas, bucles ni preescucha en cascos; tampoco entra en la grabación.
 - **Temas de ejemplo** generados en el propio navegador para probar al instante sin cargar nada.
 - **Grabación de la mezcla** descargable (`mezcla-la-cabina.webm`).
-- **Instalable (PWA)**: botón «⬇ Instalar La Cabina» (si el navegador no ofrece la instalación, la propia página explica cómo hacerlo a mano en Android/Chrome), botón «⛶ Pantalla completa» con bloqueo en horizontal y ajuste exacto de la mesa a la pantalla — plato A a la izquierda, mezclador en el centro y plato B a la derecha, sin deslizar ni controles cortados. Instalada abre sin conexión (tu música descargada y los temas de ejemplo funcionan; YouTube necesita internet).
+- **Instalable (PWA)**: botón «⬇ Instalar La Cabina» (si el navegador no ofrece la instalación, la propia página explica cómo hacerlo a mano en Android/Chrome), botón «⛶ Pantalla completa» con bloqueo en horizontal y ajuste exacto de la mesa a la pantalla — plato A a la izquierda, mezclador en el centro y plato B a la derecha, sin deslizar ni controles cortados. Instalada abre sin conexión (tu música descargada y los temas de ejemplo funcionan; YouTube y Spotify necesitan internet).
 
 ## Instalar en el móvil (Android, Chrome)
 
@@ -52,8 +53,9 @@ js/
   15-cableado.js            Conexión de botones y controles
   16-grabacion.js           Grabación de la mezcla
   17-bucle-visual.js        Animación de platos y medidores
-  18-teclado-arranque.js    Atajos de teclado y arranque
-  19-pantalla-instalacion.js Ajuste exacto a la pantalla, pantalla completa e instalación (PWA)
+  18-teclado-arranque.js    Atajos de teclado
+  20-spotify.js             Reproductor oficial incrustado de Spotify (se carga antes del 19)
+  19-pantalla-instalacion.js Ajuste exacto a la pantalla, pantalla completa, instalación (PWA) y arranque
 sw.js                       Service worker: app shell en caché para abrir sin conexión
 assets/
 manifest.webmanifest        Manifiesto de la aplicación instalable (La Cabina, modo independiente, en la raíz)
@@ -77,4 +79,4 @@ y entra en `http://localhost:8000`.
 ## Notas
 
 - Todo el audio propio se procesa con Web Audio en el navegador; ningún archivo se sube a ningún servidor.
-- YouTube se reproduce solo con su reproductor oficial; no se extrae ni se descarga su audio.
+- YouTube y Spotify se reproducen solo con sus reproductores oficiales incrustados; no se extrae ni se descarga su audio. La única descarga es la grabación de tu propia mezcla.

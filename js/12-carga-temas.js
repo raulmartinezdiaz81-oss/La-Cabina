@@ -28,7 +28,7 @@ async function loadFile(d, file) {
     const buf = await AC.decodeAudioData(await file.arrayBuffer());
     const wasPlaying = d.playing;
     if (wasPlaying) pause(d, true);
-    clearYt(d);
+    clearYt(d); clearSpotify(d);
     d.buffer = buf; d.pcm = null; d.demoId = "";
     d.title = file.name.replace(/\.[^.]+$/, "");
     d.dur = buf.duration; d.pos = 0; d.cuePoint = 0;
@@ -44,7 +44,7 @@ function loadDemo(d, demoId) {
   const demo = DEMOS.find(x => x.id === demoId); if (!demo) return;
   const wasPlaying = d.playing;
   if (wasPlaying) pause(d, true);
-  clearYt(d);
+  clearYt(d); clearSpotify(d);
   d.demoId = demoId; d.title = demo.title; d.bpm = demo.bpm;
   d.pcm = getDemo(demoId); d.buffer = AC ? bufferFromPcm(d.pcm) : null;
   d.dur = d.pcm.dur; d.pos = 0; d.cuePoint = 0;

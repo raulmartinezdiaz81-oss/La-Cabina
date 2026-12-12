@@ -1,5 +1,6 @@
 /* ================= Transporte de bandeja ================= */
 function posOf(d) {
+  if (d.sp) return clamp(d.spPos, 0, d.dur || 0);
   if (d.yt) return clamp(d.ytPos, 0, d.dur || 0);
   if (d.braking && AC) {
     const t = Math.min(d.brakeDur, AC.currentTime - d.brakeAt);
@@ -38,6 +39,7 @@ function startSource(d, offset, arranqueVinilo) {
 }
 function play(d, instantaneo) {
   ensureAudio();
+  if (d.sp) { spotifyPlay(d); return; }
   if (d.yt) { if (d.ytReady) { try { d.yt.playVideo(); } catch (e) {} d.playing = true; refreshTransport(d); } return; }
   if (d.playing) return;
   clearTimeout(d.brakeTimer); d.braking = false;
@@ -48,6 +50,7 @@ function play(d, instantaneo) {
   refreshTransport(d); applyFx();
 }
 function pause(d, instantaneo) {
+  if (d.sp) { spotifyPause(d); return; }
   if (d.yt) { if (d.ytReady) { try { d.yt.pauseVideo(); } catch (e) {} } d.playing = false; refreshTransport(d); return; }
   if (!d.playing) return;
   const desde = posOf(d), ritmo = rateOf(d);
@@ -72,6 +75,7 @@ function pause(d, instantaneo) {
   refreshTransport(d);
 }
 function seek(d, p) {
+  if (d.sp) { avisoSpotifyLimitado(d); return; }
   if (d.yt) { p = clamp(p, 0, Math.max(0, d.dur - .3)); d.ytPos = p; d.pos = p;
     if (d.ytReady) { try { d.yt.seekTo(p, true); } catch (e) {} } d.dirtyWave = true; return; }
   p = ((p % d.dur) + d.dur) % d.dur;
@@ -83,9 +87,10 @@ function seek(d, p) {
 function rebase(d) { if (d.playing && !d.scrubbing) { d.pos = posOf(d); d.startOffset = d.pos; d.startAt = AC.currentTime; } }
 let lastYtTempoToast = 0;
 function setTempo(d, pct, fromSync) {
-  if (d.yt && Math.abs(pct) > .5 && Date.now() - lastYtTempoToast > 4000) {
+  if ((d.yt || d.sp) && Math.abs(pct) > .5 && Date.now() - lastYtTempoToast > 4000) {
     lastYtTempoToast = Date.now();
-    toast("En YouTube no se puede cambiar el tempo; con tu música descargada sí");
+    toast(d.sp ? "En Spotify no se puede cambiar el tempo; con tu música descargada sí"
+               : "En YouTube no se puede cambiar el tempo; con tu música descargada sí");
   }
   rebase(d);
   d.tempoPct = clamp(pct, -16, 16);
@@ -95,6 +100,7 @@ function setTempo(d, pct, fromSync) {
   d.dirtyWave = true;
 }
 function setLoop(d, start, end, beats) {
+  if (d.sp) { avisoSpotifyLimitado(d); return; }
   d.loop = { on: true, start, end, beats: beats || 0, pendingIn: null };
   const p = posOf(d);
   if (d.playing && (p < start || p >= end)) seek(d, start + ((p - start) % (end - start) + (end - start)) % (end - start));

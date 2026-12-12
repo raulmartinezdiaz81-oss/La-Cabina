@@ -11,12 +11,16 @@ function wireDeck(d) {
     wave: $("[data-el=wave]", lane), title: $("[data-el=title]", lane),
     bpm: $("[data-el=bpm]", lane), time: $("[data-el=time]", lane),
     ytUrl: $("[data-el=ytUrl]", root), ytLoad: $("[data-el=ytLoad]", root),
-    ytBox: $("[data-el=ytBox]", root), ytPlayer: $("[data-el=ytPlayer]", root) };
+    ytBox: $("[data-el=ytBox]", root), ytPlayer: $("[data-el=ytPlayer]", root),
+    spUrl: $("[data-el=spUrl]", root), spLoad: $("[data-el=spLoad]", root),
+    spBox: $("[data-el=spBox]", root), spPlayer: $("[data-el=spPlayer]", root) };
   d.els.demo.value = d.demoId;
   d.els.demo.addEventListener("change", () => { ensureAudio(); loadDemo(d, d.els.demo.value); });
   d.els.load.addEventListener("click", () => d.els.file.click());
   d.els.ytLoad.addEventListener("click", () => loadYouTube(d, d.els.ytUrl.value));
   d.els.ytUrl.addEventListener("keydown", e => { if (e.key === "Enter") loadYouTube(d, d.els.ytUrl.value); });
+  d.els.spLoad.addEventListener("click", () => loadSpotify(d, d.els.spUrl.value));
+  d.els.spUrl.addEventListener("keydown", e => { if (e.key === "Enter") loadSpotify(d, d.els.spUrl.value); });
   d.els.file.addEventListener("change", () => { loadFile(d, d.els.file.files[0]); d.els.file.value = ""; });
   ["dragenter", "dragover"].forEach(ev => root.addEventListener(ev, e => { e.preventDefault(); root.classList.add("drop"); }));
   ["dragleave", "drop"].forEach(ev => root.addEventListener(ev, e => { e.preventDefault(); root.classList.remove("drop"); }));
@@ -48,8 +52,9 @@ function wireDeck(d) {
 
   d.els.sync.addEventListener("click", () => {
     ensureAudio();
+    if (d.sp) { toast("La sincronización no se puede aplicar a Spotify; carga tu música descargada para sincronizar"); return; }
     if (d.yt) { toast("La sincronización no se puede aplicar a YouTube; carga tu música descargada para sincronizar"); return; }
-    if (!other(d).bpm) { toast("La otra bandeja es YouTube: no hay ritmo (PPM) que seguir"); return; }
+    if (!other(d).bpm) { toast("La otra bandeja es " + (other(d).sp ? "Spotify" : "YouTube") + ": no hay ritmo (PPM) que seguir"); return; }
     const o = other(d), target = effBpm(o);
     const pct = clamp((target / d.bpm - 1) * 100, -16, 16);
     d.tempoCtl.set(pct, false); setTempo(d, pct, true);
@@ -110,9 +115,9 @@ function wireDeck(d) {
     clearTimeout(d.brakeTimer); d.braking = false;
     jog.classList.add("pressed");
     lastAngle = angleOf(e); moved = 0; velAngular = 0; ultimoMov = performance.now();
-    wasPlaying = d.playing && !d.yt;
+    wasPlaying = d.playing && !d.yt && !d.sp;
     if (wasPlaying) { d.pos = posOf(d); d.scrubbing = true; stopSource(d); }
-    else if (!d.yt) d.pos = posOf(d);
+    else if (!d.yt && !d.sp) d.pos = posOf(d);
     e.preventDefault();
   });
   jog.addEventListener("pointermove", e => {
@@ -124,6 +129,7 @@ function wireDeck(d) {
     ultimoMov = ahora;
     velAngular = velAngular * .68 + (da / dt) * .32;
     const deltaSec = da / (2 * Math.PI) * 1.8;
+    if (d.sp) { avisoSpotifyLimitado(d); return; }
     if (d.yt) { seek(d, posOf(d) + deltaSec * 3); return; }
     d.pos = ((d.pos + deltaSec) % d.dur + d.dur) % d.dur;
     d.dirtyWave = true;
@@ -150,7 +156,7 @@ function wireDeck(d) {
       };
       d.bendAnim = requestAnimationFrame(recupera);
       refreshTransport(d);
-    } else if (!d.yt && Math.abs(velAngular) > 1.1) {
+    } else if (!d.yt && !d.sp && Math.abs(velAngular) > 1.1) {
       /* en pausa, un impulso deja el plato girando hasta pararse solo */
       let vel = velAngular, antes = performance.now();
       const gira = () => {
@@ -206,8 +212,8 @@ function wireMixer() {
       cueMon.setAttribute("aria-pressed", d.cueMon ? "true" : "false");
       applyDeck(d);
       if (!d.cueMon) { toast(`Preescucha bandeja ${id.toUpperCase()} apagada`); return; }
-      if (d.yt) {
-        toast("YouTube no se puede mandar a los cascos: suena por la salida general. La preescucha separada va con tu música descargada.");
+      if (d.yt || d.sp) {
+        toast((d.sp ? "Spotify" : "YouTube") + " no se puede mandar a los cascos: suena por la salida general. La preescucha separada va con tu música descargada.");
         return;
       }
       if (mixer.cueMode === "normal") setCueMode("split");
