@@ -15,6 +15,32 @@ document.addEventListener("pointerdown", e => {
   if (navigator.vibrate && e.target.closest && e.target.closest("button")) navigator.vibrate(4);
 }, true);
 
+/* ================= Botón «Mesa horizontal» =================
+   Fuerza la vista plato-mezclador-plato aunque al girar el móvil el
+   navegador no declare horizontal. La mesa se escala para caber. */
+const mesaBtn = $("#mesaBtn");
+function ajustarMesaForzada() {
+  const wrap = $(".wrap");
+  if (!document.body.classList.contains("mesa-forzada")) { wrap.style.marginBottom = ""; return; }
+  const escala = Math.min(1, window.innerWidth / 960);
+  document.body.style.setProperty("--mesa-scale", escala);
+  requestAnimationFrame(() => {
+    wrap.style.marginBottom = (-wrap.offsetHeight * (1 - escala)) + "px";
+    Object.values(decks).forEach(d => d.dirtyWave = true);
+  });
+}
+mesaBtn.addEventListener("click", () => {
+  const on = document.body.classList.toggle("mesa-forzada");
+  mesaBtn.classList.toggle("on", on);
+  mesaBtn.setAttribute("aria-pressed", on);
+  mesaBtn.textContent = on ? "⇄ Vista normal" : "⇄ Mesa horizontal";
+  ajustarMesaForzada();
+  toast(on ? "Mesa horizontal: plato A, mezclador y plato B en una pantalla"
+           : "Vista normal");
+});
+window.addEventListener("resize", ajustarMesaForzada);
+window.addEventListener("orientationchange", () => setTimeout(ajustarMesaForzada, 80));
+
 buildDOM();
 wireDeck(decks.a);
 wireDeck(decks.b);

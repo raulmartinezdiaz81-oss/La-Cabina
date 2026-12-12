@@ -499,12 +499,15 @@
     .lane .meta { font-size:10.5px; } .lane .meta b { font-size:12.5px; }
     .fx-row { flex-wrap:wrap; } .fx-row .hbtn { flex:1 1 28%; }
   }
+
   /* ============ Horizontal: como la mesa de verdad ============
      Bandeja A a la izquierda, mezclador en el centro y bandeja B a la
      derecha, también en el móvil girado (antes se apilaban en vertical
      porque el ancho en horizontal no llega a 1080 px). Todo el
      controlador cabe en una pantalla, sin deslizar para ver el otro plato. */
-  @media (orientation: landscape) and (max-width: 1180px) {
+  @media (orientation: landscape) and (max-width: 1180px),
+         (min-aspect-ratio: 11/10) and (max-width: 1180px) and (max-height: 860px),
+         (min-aspect-ratio: 11/10) and (max-height: 700px) {
     .wrap { padding: 6px 8px 20px; }
     .topbar { padding: 0 2px 6px; gap: 10px; }
     .brand .name { font-size: 21px; }
@@ -625,7 +628,8 @@
   /* Horizontal con poca altura (el móvil girado): la mesa entera en una
      pantalla. Las explicaciones y el ajuste de salidas de audio quedan
      para vertical; en horizontal quedan los mandos de mezclar. */
-  @media (orientation: landscape) and (max-width: 1180px) and (max-height: 620px) {
+  @media (orientation: landscape) and (max-height: 620px),
+         (min-aspect-ratio: 11/10) and (max-height: 620px) {
     .pad-hint, .phones-help, .phones-box > .lbl, .sink-row,
     .phones-box > .sink-row ~ .phones-row, .phones-status { display: none; }
     .jog { --size: min(calc(34vw - 161px), calc(50vw - 269px), 32vh, 150px); }
@@ -638,7 +642,8 @@
 
   /* Móvil en horizontal (altura de bolsillo): tamaños al límite para que
      platos, almohadillas, mezclador y fundido cruzado se vean a la vez. */
-  @media (orientation: landscape) and (max-width: 1180px) and (max-height: 470px) {
+  @media (orientation: landscape) and (max-height: 470px),
+         (min-aspect-ratio: 11/10) and (max-height: 470px) {
     .wrap { padding-top: 4px; }
     .brand .name { font-size: 19px; }
     .lane canvas { height: 30px; }
@@ -662,3 +667,154 @@
     .fader.h { height: 30px; }
     .fader.h .handle { height: 26px; margin-top: -13px; }
   }
+
+  /* Botón «Mesa horizontal»: fuerza la mesa plato-mezclador-plato aunque
+     el navegador no declare horizontal al girar el móvil. Es la copia de
+     los bloques horizontales de arriba prefijada con body.mesa-forzada;
+     si se toca el diseño horizontal, hay que tocar también esta copia.
+     La mesa se dibuja a 960px y se escala para caber en la pantalla. */
+  .mesa-btn { border-color: #ff8c1a; color: #ffb35c; }
+  .mesa-btn.on { color: #fff; background: linear-gradient(180deg,#ff9a33,#c65d00); }
+  body.mesa-forzada .wrap {padding: 6px 8px 20px;}
+  body.mesa-forzada .topbar {padding: 0 2px 6px; gap: 10px;}
+  body.mesa-forzada .brand .name {font-size: 21px;}
+  body.mesa-forzada .brand .model, body.mesa-forzada .top-note {display: none;}
+  body.mesa-forzada .rec-btn {min-height: 30px; padding: 4px 10px; font-size: 12px;}
+  body.mesa-forzada .rec-link {font-size: 12px; padding: 4px 2px;}
+  body.mesa-forzada .screen {display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 6px 10px;}
+  body.mesa-forzada .lane {grid-template-columns: 26px minmax(0,1fr) 96px; gap: 8px; padding: 0;}
+  body.mesa-forzada .lane + .lane {border-top: none; border-left: 1px solid #1e1e24; padding-left: 12px;}
+  body.mesa-forzada .lane .tag {width: 24px; height: 24px; font-size: 14px; border-radius: 6px;}
+  body.mesa-forzada .lane canvas {height: 34px;}
+  body.mesa-forzada .lane .title {font-size: 11px;}
+  body.mesa-forzada .lane .meta {font-size: 10px;}
+  body.mesa-forzada .lane .meta b {font-size: 12px;}
+  body.mesa-forzada .controller {grid-template-columns: minmax(0,1fr) clamp(216px,32vw,276px) minmax(0,1fr);}
+  body.mesa-forzada .deck.a {border-right: 1px solid #2a2a31; border-bottom: none; order: 0;}
+  body.mesa-forzada .deck.b {border-left: 1px solid #2a2a31; border-top: none; order: 0;}
+  body.mesa-forzada .mixer {order: 0; display: flex; flex-direction: column; gap: 6px; padding: 8px;}
+  body.mesa-forzada .deck {display: grid; grid-template-columns: 56px minmax(0,1fr) 86px; gap: 5px;
+      grid-template-areas: "head head head" "yt yt yt" "ytbox ytbox ytbox"
+        "main main transport" "loop loop loop" "jump jump jump"
+        "modes pads pads" "hint hint hint";
+      padding: 8px; align-content: start;}
+  body.mesa-forzada .deck-head {grid-area: head; margin: 0;}
+  body.mesa-forzada .yt-row {grid-area: yt; margin: 0;}
+  body.mesa-forzada .yt-box {grid-area: ytbox; margin: 0;}
+  body.mesa-forzada .silk-row {display: none;}
+  body.mesa-forzada .jog-row {grid-area: main; gap: 6px;}
+  body.mesa-forzada .loop-row {grid-area: loop; margin: 0;}
+  body.mesa-forzada .jump-row {grid-area: jump; margin: 0;}
+  body.mesa-forzada .transport {grid-area: transport; flex-direction: column; gap: 5px; margin: 0;
+      align-items: center; justify-content: center;}
+  body.mesa-forzada .pad-modes {grid-area: modes; flex-direction: column; gap: 4px; margin: 0;}
+  body.mesa-forzada .pads {grid-area: pads; margin: 0; gap: 5px;}
+  body.mesa-forzada .pad-hint {grid-area: hint; margin: 0; min-height: 0; font-size: 11px;}
+  body.mesa-forzada .deck-head select, body.mesa-forzada .yt-row input {min-height: 28px; font-size: 11.5px; padding: 3px 7px;}
+  body.mesa-forzada .load-btn {min-height: 28px; padding: 4px 8px; font-size: 11px;}
+  body.mesa-forzada .yt-box iframe {height: 96px;}
+  body.mesa-forzada .yt-note {font-size: 10.5px; padding: 5px 8px;}
+  body.mesa-forzada .jog {--size: min(calc(34vw - 161px), calc(50vw - 269px), 34vh, 164px);}
+  body.mesa-forzada .chan .lbl {white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+  body.mesa-forzada .loop-row .hbtn, body.mesa-forzada .jump-row .hbtn {white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+  body.mesa-forzada .jog-center .big {font-size: 16px;}
+  body.mesa-forzada .jog-center .small {font-size: 7.5px; letter-spacing: .16em;}
+  body.mesa-forzada .tempo-col {width: 40px; gap: 3px;}
+  body.mesa-forzada .tempo-val {font-size: 10.5px; min-height: 13px;}
+  body.mesa-forzada .fader.v {min-height: 0;}
+  body.mesa-forzada .hbtn {min-height: 27px; padding: 3px 4px; font-size: 9.5px; letter-spacing: .05em;}
+  body.mesa-forzada .bend-row .hbtn {min-height: 22px;}
+  body.mesa-forzada .loop-row .lbl {display: none;}
+  body.mesa-forzada .round-btn {width: clamp(42px,11vh,56px); height: clamp(42px,11vh,56px); font-size: 17px;}
+  body.mesa-forzada .cue-btn {font-size: 10.5px;}
+  body.mesa-forzada .transport .sync {flex: none; width: 100%; min-height: 30px; font-size: 10px;}
+  body.mesa-forzada .transport .cap {font-size: 8px; margin-top: 2px;}
+  body.mesa-forzada .pad-modes .hbtn {flex: 1; font-size: 8.5px; line-height: 1.15; padding: 2px;}
+  body.mesa-forzada .pad {height: clamp(26px,7vh,38px); font-size: 9.5px; padding: 2px 1px;}
+  body.mesa-forzada .pad small {font-size: 7.5px; margin-top: 0;}
+  body.mesa-forzada .master-row {margin: 0; align-items: center;}
+  body.mesa-forzada .master-row > div:nth-child(2) > div:first-child {font-size: 13px !important;}
+  body.mesa-forzada .knob {--ks: clamp(25px,6.4vh,34px);}
+  body.mesa-forzada .knob.small {--ks: clamp(23px,5.8vh,30px);}
+  body.mesa-forzada .knob-wrap {padding-top: 5px; gap: 1px;}
+  body.mesa-forzada .lbl {font-size: 8px; letter-spacing: .1em;}
+  body.mesa-forzada .mix-grid {grid-template-columns: minmax(0,1fr) 32px minmax(0,1fr); gap: 4px;}
+  body.mesa-forzada .chan {display: grid; grid-template-columns: 1fr 1fr 30px; grid-auto-flow: dense;
+      gap: 4px; padding: 0; align-items: stretch;}
+  body.mesa-forzada .chan .ch-title {grid-column: 1 / 4; font-size: 12px; text-align: center;}
+  body.mesa-forzada .chan .chan-fader {grid-column: 3; grid-row: 2 / 5; height: auto;}
+  body.mesa-forzada .chan .fader.v {width: 30px;}
+  body.mesa-forzada .chan .fader.v .handle {width: 30px; margin-left: -15px;}
+  body.mesa-forzada .cue-mon {height: 100%; font-family: "Barlow Condensed", sans-serif; font-size: 10px;
+      letter-spacing: .02em; line-height: 1.05; padding: 2px 0; overflow: hidden;}
+  body.mesa-forzada .meters {padding: 8px 4px; align-self: stretch; align-items: center;}
+  body.mesa-forzada .meter {gap: 2px;}
+  body.mesa-forzada .meter i {width: 10px; height: 5px;}
+  body.mesa-forzada .fx-box {margin: 0; padding-top: 6px;}
+  body.mesa-forzada .fx-box > .lbl {display: none;}
+  body.mesa-forzada .fx-row {display: grid; grid-template-columns: 1fr 1.25fr auto 1.1fr auto;
+      gap: 4px; align-items: center;}
+  body.mesa-forzada .fx-row .hbtn {white-space: normal; line-height: 1.1; font-size: 8.5px; letter-spacing: 0;}
+  body.mesa-forzada .fx-on {width: 38px; height: 38px; font-size: 8.5px;}
+  body.mesa-forzada .phones-box {margin: 0; padding-top: 6px; display: grid;
+      grid-template-columns: minmax(0,1fr) 66px; gap: 4px; align-items: center;}
+  body.mesa-forzada .phones-box > * {grid-column: 1 / 3; min-width: 0;}
+  body.mesa-forzada .phones-box > .cue-modes {grid-column: 1;}
+  body.mesa-forzada .phones-box > .phones-row {grid-column: 2;}
+  body.mesa-forzada .phones-box > .sink-row ~ .phones-row {grid-column: 1 / 3;}
+  body.mesa-forzada .phones-help {font-size: 10.5px; line-height: 1.35; margin: 2px 0;}
+  body.mesa-forzada .split-legend {display: none;}
+  body.mesa-forzada .cue-modes {gap: 4px;}
+  body.mesa-forzada .cue-modes .hbtn {font-size: 8.5px; padding: 3px 2px; line-height: 1.15; min-height: 34px;}
+  body.mesa-forzada .phones-row {margin: 0; justify-content: center;}
+  body.mesa-forzada .phones-note {display: none;}
+  body.mesa-forzada .phones-row .mix-lbls {font-size: 7.5px;}
+  body.mesa-forzada .sink-row {margin-top: 0; grid-template-columns: 78px 1fr;}
+  body.mesa-forzada .sink-row select {min-height: 28px; font-size: 11px;}
+  body.mesa-forzada .phones-status {margin-top: 0; font-size: 10.5px; padding: 6px 8px; line-height: 1.35;}
+  body.mesa-forzada .xfader-wrap {margin: 0; padding-top: 6px; position: static; background: none;
+      border: none; border-top: 1px solid rgba(255,255,255,.16); border-radius: 0; box-shadow: none;}
+  body.mesa-forzada .fader.h {height: 36px;}
+  body.mesa-forzada .fader.h .handle {height: 32px; margin-top: -16px; width: 20px;}
+  body.mesa-forzada .xfader-labels {font-size: 8px; letter-spacing: .1em;}
+  body.mesa-forzada .pad-hint, body.mesa-forzada .phones-help, body.mesa-forzada .phones-box > .lbl, body.mesa-forzada .sink-row, body.mesa-forzada .phones-box > .sink-row ~ .phones-row, body.mesa-forzada .phones-status {display: none;}
+  body.mesa-forzada .jog {--size: min(calc(34vw - 161px), calc(50vw - 269px), 32vh, 150px);}
+  body.mesa-forzada .master-row .knob-wrap {flex-direction: row; align-items: center; gap: 4px; padding-top: 0;}
+  body.mesa-forzada .master-row > div:nth-child(2) .lbl {display: none;}
+  body.mesa-forzada .phones-row .knob-wrap {flex-direction: row; align-items: center; gap: 3px; padding-top: 0;}
+  body.mesa-forzada .phones-row .mix-lbls {display: none;}
+  body.mesa-forzada .phones-row .lbl {width: 36px; text-align: left; line-height: 1.1;}
+  body.mesa-forzada .wrap {padding-top: 4px;}
+  body.mesa-forzada .brand .name {font-size: 19px;}
+  body.mesa-forzada .lane canvas {height: 30px;}
+  body.mesa-forzada .deck {grid-template-areas: "head head head" "yt yt yt" "ytbox ytbox ytbox"
+        "main main transport" "loop loop loop" "modes pads pads";}
+  body.mesa-forzada .jump-row, body.mesa-forzada .transport .cap, body.mesa-forzada .yt-note {display: none;}
+  body.mesa-forzada .deck-head select, body.mesa-forzada .yt-row input, body.mesa-forzada .load-btn {min-height: 26px;}
+  body.mesa-forzada .jog {--size: min(calc(34vw - 161px), calc(50vw - 269px), 31vh, 140px);}
+  body.mesa-forzada .round-btn {width: clamp(36px,10.5vh,48px); height: clamp(36px,10.5vh,48px); font-size: 15px;}
+  body.mesa-forzada .cue-btn {font-size: 9.5px;}
+  body.mesa-forzada .transport .sync {min-height: 27px;}
+  body.mesa-forzada .hbtn {min-height: 24px;}
+  body.mesa-forzada .pad {height: clamp(22px,6.4vh,30px);}
+  body.mesa-forzada .mixer {gap: 5px;}
+  body.mesa-forzada .knob {--ks: clamp(21px,6vh,30px);}
+  body.mesa-forzada .knob.small {--ks: clamp(20px,5.4vh,27px);}
+  body.mesa-forzada .knob-wrap {padding-top: 3px;}
+  body.mesa-forzada .master-row .knob-wrap, body.mesa-forzada .phones-row .knob-wrap {padding-top: 0;}
+  body.mesa-forzada .fx-on {width: 32px; height: 32px;}
+  body.mesa-forzada .cue-modes .hbtn {min-height: 30px;}
+  body.mesa-forzada .fader.h {height: 30px;}
+  body.mesa-forzada .fader.h .handle {height: 26px; margin-top: -13px;}
+  body.mesa-forzada { overflow-x: hidden; }
+  body.mesa-forzada .wrap { width: 960px; max-width: none;
+    transform: scale(var(--mesa-scale, .4)); transform-origin: top left; }
+  body.mesa-forzada .controller { grid-template-columns: minmax(0,1fr) 276px minmax(0,1fr); }
+  body.mesa-forzada .jog { --size: 138px; }
+  body.mesa-forzada .round-btn { width: 48px; height: 48px; }
+  body.mesa-forzada .pad { height: 30px; }
+  body.mesa-forzada .knob { --ks: 30px; }
+  body.mesa-forzada .knob.small { --ks: 27px; }
+  /* El botón de salida no se encoge con la escala: siempre tocable. */
+  body.mesa-forzada .mesa-btn { position: fixed; top: 10px; right: 170px; z-index: 60;
+    transform: scale(calc(1 / var(--mesa-scale, .4))); transform-origin: top right; }
