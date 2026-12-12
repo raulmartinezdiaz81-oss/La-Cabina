@@ -68,4 +68,3 @@ function makeFader(el, opts) {
   ctl.set(opts.value, false);
   return ctl;
 }
-

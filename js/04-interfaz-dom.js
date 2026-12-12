@@ -149,4 +149,3 @@ function buildDOM() {
     </section>
     <section class="deck b" id="deck-b">${deckHTML("b")}</section>`;
 }
-

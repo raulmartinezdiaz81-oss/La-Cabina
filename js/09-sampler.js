@@ -33,4 +33,3 @@ function playSample(i) {
       o.connect(f); f.connect(gn); gn.connect(out); o.start(t2); o.stop(t2 + .4); } }, 170); break; /* ¡vamos! */
   }
 }
-

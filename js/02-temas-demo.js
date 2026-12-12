@@ -101,4 +101,3 @@ function peaksOf(L, R, n) {
   }
   return peaks;
 }
-

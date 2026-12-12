@@ -256,4 +256,3 @@ function wireMixer() {
     refreshFx(); applyFx(); });
   refreshFx();
 }
-

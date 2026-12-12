@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#000000"/>
+  <rect x="28" y="28" width="456" height="456" rx="76" fill="#141418" stroke="#3a3a42" stroke-width="4"/>
+  <!-- Bandeja A -->
+  <circle cx="148" cy="218" r="96" fill="#0b0b0e" stroke="#c9ccd2" stroke-width="7"/>
+  <circle cx="148" cy="218" r="76" fill="none" stroke="#ff8c1a" stroke-width="5"/>
+  <circle cx="148" cy="218" r="34" fill="#26262c" stroke="#55565e" stroke-width="4"/>
+  <rect x="144" y="128" width="8" height="34" rx="4" fill="#ffffff"/>
+  <!-- Bandeja B -->
+  <circle cx="364" cy="218" r="96" fill="#0b0b0e" stroke="#c9ccd2" stroke-width="7"/>
+  <circle cx="364" cy="218" r="76" fill="none" stroke="#35b6ff" stroke-width="5"/>
+  <circle cx="364" cy="218" r="34" fill="#26262c" stroke="#55565e" stroke-width="4"/>
+  <rect x="360" y="128" width="8" height="34" rx="4" fill="#ffffff"/>
+  <!-- Mezclador central -->
+  <rect x="240" y="118" width="32" height="200" rx="10" fill="#1d1d22" stroke="#3a3a42" stroke-width="3"/>
+  <rect x="249" y="140" width="14" height="58" rx="4" fill="#39d353"/>
+  <rect x="249" y="206" width="14" height="34" rx="4" fill="#ffc21a"/>
+  <rect x="249" y="248" width="14" height="20" rx="4" fill="#ff3b30"/>
+  <!-- Almohadillas -->
+  <g fill="#1d1d22" stroke-width="5">
+    <rect x="62" y="356" width="76" height="52" rx="10" stroke="#ff8c1a"/>
+    <rect x="152" y="356" width="76" height="52" rx="10" stroke="#ffc21a"/>
+    <rect x="284" y="356" width="76" height="52" rx="10" stroke="#35b6ff"/>
+    <rect x="374" y="356" width="76" height="52" rx="10" stroke="#b26bff"/>
+  </g>
+  <!-- Fundido cruzado -->
+  <rect x="146" y="440" width="220" height="10" rx="5" fill="#33333b"/>
+  <rect x="244" y="428" width="24" height="34" rx="5" fill="#e8e8ea"/>
+</svg>

@@ -83,4 +83,3 @@ function loadYouTube(d, input, titleOpt) {
     d.yt = d.ytPlayer;
   }).catch(() => { if (d.ytId === id) toast("No se pudo conectar con YouTube (¿sin conexión?)"); });
 }
-

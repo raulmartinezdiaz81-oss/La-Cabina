@@ -116,4 +116,3 @@ async function refreshOutputs(pedirPermiso) {
     phonesStatus("No se pudieron listar las salidas (permiso denegado o navegador sin soporte). La <b>preescucha dividida</b> en cascos sigue funcionando con una sola salida.");
   }
 }
-

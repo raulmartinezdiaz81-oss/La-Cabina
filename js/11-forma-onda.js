@@ -34,4 +34,3 @@ function drawWave(d) {
     ctx.fillStyle = "#0c0c0e"; ctx.font = "bold 9px Barlow, sans-serif";
     ctx.textAlign = "center"; ctx.fillText(String(i + 1), x, h - 4); } });
 }
-

@@ -64,7 +64,7 @@ function renderPads(d) {
     pad.classList.remove("set"); pad.style.borderColor = ""; pad.style.background = "";
     if (d.padMode === "hot") {
       const set = d.hotCues[i] != null;
-      pad.innerHTML = `MARCA ${i + 1}<small>${set ? fmtTime(d.hotCues[i]) + " · salta y suena" : "vacía · toca para marcar"}</small>`;
+      pad.innerHTML = `MARCA ${i + 1}<small>${set ? fmtTime(d.hotCues[i]) + " · salta" : "vacía · toca"}</small>`;
       pad.setAttribute("aria-label", set
         ? `Marca rápida ${i + 1} en ${fmtTime(d.hotCues[i])}: toca para saltar y sonar, mantén pulsada para borrar`
         : `Marca rápida ${i + 1} vacía: toca para guardar el punto actual`);
@@ -102,4 +102,3 @@ function pressPad(d, i) {
   } else if (d.padMode === "sampler") playSample(i);
   else { const beats = LOOP_PADS[i]; if (beats) beatLoop(d, beats); else exitLoop(d); }
 }
-

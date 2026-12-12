@@ -113,4 +113,3 @@ function beatLoop(d, beats) {
   setLoop(d, start, Math.min(d.dur, start + len), beats);
   toast(`Bucle de ${beats} tiempo${beats > 1 ? "s" : ""} en bandeja ${d.id.toUpperCase()}`);
 }
-

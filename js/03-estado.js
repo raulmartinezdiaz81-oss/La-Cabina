@@ -20,4 +20,3 @@ const mixer = { xf: 0, master: .8, phones: .7, phonesMix: -1, cueMode: "normal",
 const other = d => decks[d.id === "a" ? "b" : "a"];
 const rateOf = d => (1 + d.tempoPct / 100) * d.bend;
 const effBpm = d => d.bpm * (1 + d.tempoPct / 100);
-

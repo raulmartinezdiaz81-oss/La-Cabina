@@ -22,5 +22,4 @@ Para llevarla a otro nivel, por orden de interés:
 - Pantalla completa tipo cabina y modo para tele o tableta.
 
 ## Presentación
-- Icono propio y que se pueda instalar como aplicación en el móvil.
 - Temas de color de la controladora.

@@ -51,8 +51,8 @@ function wireLibrary() {
     const d = decks[btn.dataset.to];
     if (it.type === "file") loadFile(d, it.file);
     else loadYouTube(d, it.id, it.title.indexOf("YouTube ·") === 0 ? null : it.title);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (document.body.classList.contains("mostrar-musica")) cerrarMusica();
+    else window.scrollTo({ top: 0, behavior: "smooth" });
   });
   renderLibrary();
 }
-

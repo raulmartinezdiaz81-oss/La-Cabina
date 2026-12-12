@@ -1,8 +1,8 @@
 # La Cabina
 
-Controladora DJ web de dos bandejas, estilo DDJ-400, totalmente en castellano y pensada para que parezca y se comporte como hardware real. Funciona en el navegador, en móvil y en ordenador, sin instalar nada.
+Controladora DJ web de dos bandejas, estilo DDJ-400, totalmente en castellano y pensada para que parezca y se comporte como hardware real. Funciona en el navegador, en móvil y en ordenador, y se puede **instalar como aplicación** (PWA) en el móvil: queda con su icono, se abre a pantalla completa en horizontal con la mesa ajustada exacta a la pantalla y abre sin conexión.
 
-**Web en vivo:** https://raulmartinezdiaz81-oss.github.io/La-Cabina/ *(cuando GitHub Pages esté activado: Settings → Pages → Deploy from a branch → `main` / raíz)*
+**Web en vivo:** https://raulmartinezdiaz81-oss.github.io/La-Cabina/
 
 ## Qué hace
 
@@ -16,6 +16,14 @@ Controladora DJ web de dos bandejas, estilo DDJ-400, totalmente en castellano y 
 - **Enlaces de YouTube**: pega un enlace y se reproduce con el reproductor oficial de YouTube. Por cómo funciona ese reproductor, ahí solo van reproducir/pausa, buscar, marcas y volumen en la mezcla; no ecualizador, scratch ni tempo, y no se puede mandar a los cascos.
 - **Temas de ejemplo** generados en el propio navegador para probar al instante sin cargar nada.
 - **Grabación de la mezcla** descargable (`mezcla-la-cabina.webm`).
+- **Instalable (PWA)**: botón «⬇ Instalar La Cabina» (si el navegador no ofrece la instalación, la propia página explica cómo hacerlo a mano en Android/Chrome), botón «⛶ Pantalla completa» con bloqueo en horizontal y ajuste exacto de la mesa a la pantalla — plato A a la izquierda, mezclador en el centro y plato B a la derecha, sin deslizar ni controles cortados. Instalada abre sin conexión (tu música descargada y los temas de ejemplo funcionan; YouTube necesita internet).
+
+## Instalar en el móvil (Android, Chrome)
+
+1. Abre https://raulmartinezdiaz81-oss.github.io/La-Cabina/ en **Chrome**.
+2. Pulsa **«⬇ Instalar La Cabina»** arriba y confirma con **«Instalar»**.
+3. Si no aparece la instalación automática: menú **⋮** de Chrome → **«Instalar aplicación»** (o «Añadir a pantalla de inicio») → **«Instalar»**.
+4. Ábrela desde su icono: se abre a pantalla completa en horizontal.
 
 ## Estructura del proyecto
 
@@ -44,7 +52,12 @@ js/
   16-grabacion.js           Grabación de la mezcla
   17-bucle-visual.js        Animación de platos y medidores
   18-teclado-arranque.js    Atajos de teclado y arranque
-assets/                     Imágenes e iconos futuros (ver su README)
+  19-pantalla-instalacion.js Ajuste exacto a la pantalla, pantalla completa e instalación (PWA)
+sw.js                       Service worker: app shell en caché para abrir sin conexión
+assets/
+  manifest.webmanifest      Manifiesto de la aplicación instalable (La Cabina, horizontal, pantalla completa)
+  icono.svg                 Icono de la aplicación (SVG)
+  icono-maskable.svg        Icono recortable (maskable) para Android
 docs/
   mejoras.md                Ideas de mejora para llevarla a otro nivel
 ```

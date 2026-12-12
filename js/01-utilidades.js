@@ -1,4 +1,3 @@
-
 "use strict";
 /* ================= Utilidades ================= */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -10,4 +9,3 @@ function toast(msg) {
   const t = $("#toast"); t.textContent = msg; t.classList.add("show");
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
 }
-

@@ -54,4 +54,3 @@ function loadDemo(d, demoId) {
   refreshHead(d); renderPads(d); refreshLoopUI(d);
   if (wasPlaying) play(d);
 }
-

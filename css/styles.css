@@ -1,4 +1,4 @@
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
   body {
     font-family: "Barlow", system-ui, sans-serif;
@@ -807,14 +807,81 @@
   body.mesa-forzada .fader.h {height: 30px;}
   body.mesa-forzada .fader.h .handle {height: 26px; margin-top: -13px;}
   body.mesa-forzada { overflow-x: hidden; }
-  body.mesa-forzada .wrap { width: 960px; max-width: none;
-    transform: scale(var(--mesa-scale, .4)); transform-origin: top left; }
   body.mesa-forzada .controller { grid-template-columns: minmax(0,1fr) 276px minmax(0,1fr); }
   body.mesa-forzada .jog { --size: 138px; }
   body.mesa-forzada .round-btn { width: 48px; height: 48px; }
   body.mesa-forzada .pad { height: 30px; }
   body.mesa-forzada .knob { --ks: 30px; }
   body.mesa-forzada .knob.small { --ks: 27px; }
-  /* El botón de salida no se encoge con la escala: siempre tocable. */
-  body.mesa-forzada .mesa-btn { position: fixed; top: 10px; right: 170px; z-index: 60;
-    transform: scale(calc(1 / var(--mesa-scale, .4))); transform-origin: top right; }
+
+  /* ============ Aplicación instalable: ajuste exacto a la pantalla ============
+     En horizontal (el modo natural de la mesa, y el de la app instalada)
+     la mesa se dibuja a 960px de diseño y se escala para caber EXACTA en
+     la pantalla del teléfono: bandeja A a la izquierda, mezclador en el
+     centro y bandeja B a la derecha, sin deslizar y sin controles cortados.
+     «Tu música» se abre como panel encima y las explicaciones quedan para
+     la vista normal en vertical. */
+  .install-btn { border-color: #ff8c1a; color: #fff;
+    background: linear-gradient(180deg,#ff9a33,#c65d00); }
+  .install-btn[hidden], .musica-btn[hidden], .lib-cerrar[hidden] { display: none; }
+  body { touch-action: manipulation; }
+  body.mesa-forzada { overscroll-behavior: none; background: #000; }
+  body.mesa-forzada .wrap { max-width: none; padding: 0; }
+  body.mesa-forzada .mesa-stage { width: 960px; }
+  body.mesa-forzada .topbar { flex-wrap: nowrap; }
+  body.mesa-forzada .topbar .rec-btn { white-space: nowrap; }
+  /* Horizontal: mesa centrada y escalada a la pantalla, sin scroll. */
+  body.mesa-forzada:not(.mesa-vertical) { height: 100dvh; overflow: hidden; }
+  body.mesa-forzada:not(.mesa-vertical) .wrap { height: 100dvh; position: relative; }
+  body.mesa-forzada:not(.mesa-vertical) .mesa-stage {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%) scale(var(--mesa-scale, 1));
+    transform-origin: center center; }
+  body.mesa-forzada:not(.mesa-vertical) .library,
+  body.mesa-forzada:not(.mesa-vertical) .foot { display: none; }
+  body.mesa-forzada:not(.mesa-vertical).mostrar-musica .library {
+    display: block; position: fixed; z-index: 70; margin: 0; overflow: auto;
+    top: max(10px, env(safe-area-inset-top, 0px));
+    left: max(10px, env(safe-area-inset-left, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    box-shadow: 0 30px 70px rgba(0,0,0,.85); }
+  /* Vertical con la mesa forzada a mano: se escala al ancho y se puede
+     bajar a «Tu música»; el botón flotante de salida no se encoge. */
+  body.mesa-forzada.mesa-vertical .mesa-stage {
+    transform: scale(var(--mesa-scale, .4)); transform-origin: top left; }
+  .salir-mesa-btn { display: none; }
+  body.mesa-forzada.mesa-vertical .salir-mesa-btn {
+    display: inline-flex; position: fixed; z-index: 60;
+    top: max(10px, env(safe-area-inset-top, 0px)); right: 10px; }
+
+  /* Aviso de instalación en castellano (si el navegador no ofrece el suyo) */
+  .instalar-ayuda { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center;
+    background: rgba(0,0,0,.72); padding: 16px;
+    padding-bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+  .instalar-ayuda[hidden] { display: none; }
+  .instalar-caja { max-width: 520px; width: 100%; max-height: 100%; overflow: auto;
+    background: linear-gradient(180deg,#1e1e24,#121216); border: 1px solid #454550;
+    border-radius: 16px; padding: 20px 22px; box-shadow: 0 30px 70px rgba(0,0,0,.85); }
+  .instalar-caja h2 { font-family: "Barlow Condensed", sans-serif; font-size: 26px;
+    letter-spacing: .06em; margin: 0 0 8px; }
+  .instalar-caja h2 em { color: #ff8c1a; font-style: italic; }
+  .instalar-caja p { font-size: 14.5px; line-height: 1.55; color: #d6d6dc; margin: 0 0 10px; }
+  .instalar-caja ol { margin: 0 0 12px; padding-left: 22px; font-size: 14.5px;
+    line-height: 1.65; color: #e8e8ea; }
+  .instalar-caja b { color: #ffb35c; }
+  .instalar-acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .instalar-acciones .rec-btn { min-height: 44px; padding: 10px 18px; font-size: 14px; }
+  /* Textos que no deben cortarse en la mesa ajustada */
+  body.mesa-forzada .lane { grid-template-columns: 26px minmax(0,1fr) 106px; }
+  body.mesa-forzada .lane .meta { font-size: 9.5px; }
+  body.mesa-forzada .loop-row .hbtn { font-size: 8.5px; letter-spacing: 0; padding: 3px 1px; }
+  body.mesa-forzada .master-row .lbl { font-size: 7.5px; letter-spacing: .04em; }
+  body.mesa-forzada .pad small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Barra superior compacta en el móvil en vertical */
+  @media (max-width: 560px) {
+    .topbar { gap: 8px; padding-bottom: 10px; }
+    .brand .name { font-size: 24px; white-space: nowrap; }
+    .brand .model { display: none; }
+    .topbar .rec-btn { min-height: 40px; padding: 8px 12px; font-size: 12.5px; }
+  }
