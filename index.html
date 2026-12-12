@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>La Cabina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand"><span class="name">LA <em>CABINA</em></span><span class="model">Controlador web · 2 bandejas</span></div>
+    <div class="spacer"></div>
+    <span class="top-note">En el móvil, gira a horizontal para mezclar mejor</span>
+    <button class="rec-btn" id="recBtn" type="button"><span class="dot"></span><span id="recLbl">Grabar mezcla</span></button>
+    <a class="rec-link" id="recLink" href="#" download="mezcla-la-cabina.webm" hidden>Descargar grabación</a>
+  </div>
+
+  <div class="screen" id="screen"></div>
+  <div class="controller" id="controller"></div>
+
+  <section class="library" id="library">
+    <div class="lib-head">
+      <h2>Tu música</h2>
+      <button class="load-btn" id="libAddFiles" type="button">Añadir archivos descargados</button>
+      <input type="file" id="libFiles" accept="audio/*" multiple hidden>
+      <input type="text" id="libYtUrl" placeholder="Pega un enlace de YouTube y añádelo a la lista…" aria-label="Enlace de YouTube para la biblioteca">
+      <button class="load-btn" id="libAddYt" type="button">Añadir YouTube</button>
+    </div>
+    <div class="lib-list" id="libList"></div>
+  </section>
+
+  <div class="foot">
+    <span><b>Empieza:</b> pulsa ▶ en una bandeja — suena el tema de ejemplo. Mezcla con el fundido cruzado del centro.</span>
+    <span><b>Tu música descargada:</b> añádela en «Tu música» y mándala a la bandeja A o B, o usa «Cargar tema» / arrastra el archivo sobre la bandeja. Con archivos funciona todo: ecualizador, tempo, rayado del plato, bucles y forma de onda.</span>
+    <span><b>YouTube:</b> pega el enlace en la bandeja o en la lista. Por límites de YouTube solo van reproducir/pausa, buscar, marcas rápidas, bucle manual y volumen/fundido cruzado; el ecualizador, el tempo y el rayado no se pueden aplicar, y no entra en la grabación.</span>
+    <span><b>Plato:</b> arrástralo para rayar el disco o buscar, y suéltalo con impulso: sigue girando por inercia, como el de verdad. Doble toque en un mando giratorio lo centra; con Mayúsculas el ajuste es fino.</span>
+    <span><b>Marcas:</b> hay dos. La <b>principal</b> es el botón redondo MARCA: en pausa lo pulsas donde quieras y queda puesta ahí (debajo ves el tiempo); manteniéndolo escuchas desde la marca y al soltar vuelve; si el tema suena y lo tocas, regresa a la marca y se para. Las <b>rápidas</b> son las 8 almohadillas: con el tema sonando toca una vacía para guardar ese momento, tócala otra vez para saltar ahí sonando, y manténla pulsada para borrarla. Se ven numeradas en la forma de onda.</span>
+    <span><b>Cascos y preescucha:</b> marca «Preescucha A/B» en el canal que preparas. Con una sola salida (el móvil) usa <b>Dividida en cascos</b>: oído izquierdo la preescucha y derecho la mezcla que oye el público. Con un ordenador y dos salidas (tarjeta de sonido externa, o una controladora real con salida de cascos) elige <b>Dos salidas</b> y asigna una a la mezcla y otra a los cascos. Ojo: YouTube no se puede mandar a los cascos, suena por la salida general; la preescucha separada funciona con tu música descargada y los ejemplos. La preescucha no entra en la grabación.</span>
+    <span><b>Teclas:</b> 1 / 2 reproducir · Q / W marca · ← → fundido cruzado.</span>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/01-utilidades.js"></script>
+<script src="js/02-temas-demo.js"></script>
+<script src="js/03-estado.js"></script>
+<script src="js/04-interfaz-dom.js"></script>
+<script src="js/05-controles.js"></script>
+<script src="js/06-audio-mezclador.js"></script>
+<script src="js/07-cascos-preescucha.js"></script>
+<script src="js/08-bandejas-transporte.js"></script>
+<script src="js/09-sampler.js"></script>
+<script src="js/10-interfaz-marcas.js"></script>
+<script src="js/11-forma-onda.js"></script>
+<script src="js/12-carga-temas.js"></script>
+<script src="js/13-youtube.js"></script>
+<script src="js/14-biblioteca.js"></script>
+<script src="js/15-cableado.js"></script>
+<script src="js/16-grabacion.js"></script>
+<script src="js/17-bucle-visual.js"></script>
+<script src="js/18-teclado-arranque.js"></script>
+</body>
+</html>
