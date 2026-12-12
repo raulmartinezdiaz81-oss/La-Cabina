@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="La Cabina: mesa de DJ de dos bandejas para mezclar tu música descargada o enlaces de YouTube y Spotify, con marcas rápidas y preescucha en cascos." />
+<meta name="description" content="La Cabina: mesa de DJ de dos bandejas para mezclar tu música descargada o enlaces de YouTube, con marcas rápidas y preescucha en cascos." />
 <meta name="theme-color" content="#000000" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -45,25 +45,21 @@
       <input type="file" id="libFiles" accept="audio/*" multiple hidden>
       <input type="text" id="libYtUrl" placeholder="Pega un enlace de YouTube y añádelo a la lista…" aria-label="Enlace de YouTube para la biblioteca">
       <button class="load-btn" id="libAddYt" type="button">Añadir YouTube</button>
-      <input type="text" id="libSpUrl" placeholder="Pega un enlace de Spotify (canción, álbum o lista)…" aria-label="Enlace de Spotify para la biblioteca">
-      <button class="load-btn sp-btn" id="libAddSp" type="button">Añadir Spotify</button>
       <button class="load-btn lib-cerrar" id="libCerrar" type="button" hidden>Cerrar ✕</button>
     </div>
-    <p class="lib-sp-note"><b>Spotify:</b> pega enlaces de canción, álbum o lista y mándalos a la bandeja A o B. Ojo: <b>sin Premium, Spotify solo deja escuchar un avance de unos 30 segundos</b> en reproductores incrustados como este; en su aplicación gratuita las canciones suenan enteras con anuncios, pero eso no se puede traer a otra web. Aquí solo va reproducir/pausa: sin ecualizador, tempo, rayado, marcas ni preescucha en cascos, y Spotify no deja controlar su volumen desde la mesa (el volumen del canal y el fundido cruzado no le afectan).</p>
     <div class="lib-list" id="libList"></div>
   </section>
 
   <div class="foot">
-    <span><b>Instálala como aplicación:</b> pulsa «Instalar La Cabina» arriba. Si tu navegador no ofrece la instalación, en Android abre esta página en Chrome, toca el menú ⋮ y elige «Instalar aplicación» o «Añadir a pantalla de inicio». Instalada desde la web se abre como una aplicación, con su icono; gira el móvil a horizontal (o pulsa «⛶ Pantalla completa») y la mesa se ajusta exacta a tu pantalla; además abre sin conexión (tu música descargada y los ejemplos funcionan; YouTube y Spotify necesitan internet).</span>
+    <span><b>Instálala como aplicación:</b> pulsa «Instalar La Cabina» arriba. Si tu navegador no ofrece la instalación, en Android abre esta página en Chrome, toca el menú ⋮ y elige «Instalar aplicación» o «Añadir a pantalla de inicio». Instalada desde la web se abre como una aplicación, con su icono; gira el móvil a horizontal (o pulsa «⛶ Pantalla completa») y la mesa se ajusta exacta a tu pantalla; además abre sin conexión (tu música descargada y los ejemplos funcionan; YouTube necesita internet).</span>
     <span><b>Compartir:</b> pulsa «↗ Compartir La Cabina» arriba — también desde la aplicación instalada — y elige WhatsApp o la aplicación que quieras: se manda el enlace para que quien lo reciba la abra y se la instale. Si tu navegador no ofrece compartir, el enlace se copia y solo tienes que pegarlo donde quieras.</span>
     <span><b>Horizontal:</b> gira el móvil y la mesa se pone sola plato A a la izquierda, mezclador en el centro y plato B a la derecha, escalada para caber exacta en tu pantalla, sin deslizar y sin controles cortados. Con «⛶ Pantalla completa» quitas las barras del navegador. Si tu navegador no gira la página, pulsa «Mesa horizontal» arriba y se pone igual.</span>
     <span><b>Empieza:</b> pulsa ▶ en una bandeja — suena el tema de ejemplo. Mezcla con el fundido cruzado del centro.</span>
     <span><b>Tu música descargada:</b> añádela en «Tu música» y mándala a la bandeja A o B, o usa «Cargar tema» / arrastra el archivo sobre la bandeja. Con archivos funciona todo: ecualizador, tempo, rayado del plato, bucles y forma de onda.</span>
-    <span><b>Spotify:</b> pega el enlace de una canción, un álbum o una lista en la bandeja o en «Tu música» y mándalo a la A o a la B. Sin Premium solo suena un avance de unos 30 segundos, porque así lo limita Spotify en reproductores incrustados; con Premium y la sesión iniciada en este navegador puede sonar entera. Solo va reproducir/pausa: ecualizador, tempo, rayado, marcas y preescucha en cascos no se pueden aplicar, Spotify no deja controlar su volumen desde la mesa (volumen del canal y fundido cruzado no le afectan) y no entra en la grabación.</span>
     <span><b>YouTube:</b> pega el enlace en la bandeja o en la lista. Por límites de YouTube solo van reproducir/pausa, buscar, marcas rápidas, bucle manual y volumen/fundido cruzado; el ecualizador, el tempo y el rayado no se pueden aplicar, y no entra en la grabación.</span>
     <span><b>Plato:</b> arrástralo para rayar el disco o buscar, y suéltalo con impulso: sigue girando por inercia, como el de verdad. Doble toque en un mando giratorio lo centra; con Mayúsculas el ajuste es fino.</span>
     <span><b>Marcas:</b> hay dos. La <b>principal</b> es el botón redondo MARCA: en pausa lo pulsas donde quieras y queda puesta ahí (debajo ves el tiempo); manteniéndolo escuchas desde la marca y al soltar vuelve; si el tema suena y lo tocas, regresa a la marca y se para. Las <b>rápidas</b> son las 8 almohadillas: con el tema sonando toca una vacía para guardar ese momento, tócala otra vez para saltar ahí sonando, y manténla pulsada para borrarla. Se ven numeradas en la forma de onda.</span>
-    <span><b>Cascos y preescucha:</b> marca «Preescucha A/B» en el canal que preparas. Con una sola salida (el móvil) usa <b>Dividida en cascos</b>: oído izquierdo la preescucha y derecho la mezcla que oye el público. Con un ordenador y dos salidas (tarjeta de sonido externa, o una controladora real con salida de cascos) elige <b>Dos salidas</b> y asigna una a la mezcla y otra a los cascos. Ojo: YouTube y Spotify no se pueden mandar a los cascos, suena por la salida general; la preescucha separada funciona con tu música descargada y los ejemplos. La preescucha no entra en la grabación.</span>
+    <span><b>Cascos y preescucha:</b> marca «Preescucha A/B» en el canal que preparas. Con una sola salida (el móvil) usa <b>Dividida en cascos</b>: oído izquierdo la preescucha y derecho la mezcla que oye el público. Con un ordenador y dos salidas (tarjeta de sonido externa, o una controladora real con salida de cascos) elige <b>Dos salidas</b> y asigna una a la mezcla y otra a los cascos. Ojo: YouTube no se puede mandar a los cascos, suena por la salida general; la preescucha separada funciona con tu música descargada y los ejemplos. La preescucha no entra en la grabación.</span>
     <span><b>Teclas:</b> 1 / 2 reproducir · Q / W marca · ← → fundido cruzado.</span>
   </div>
 </div>
@@ -105,7 +101,6 @@
 <script src="js/16-grabacion.js"></script>
 <script src="js/17-bucle-visual.js"></script>
 <script src="js/18-teclado-arranque.js"></script>
-<script src="js/20-spotify.js"></script>
 <script src="js/19-pantalla-instalacion.js"></script>
 </body>
 </html>

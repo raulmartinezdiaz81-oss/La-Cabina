@@ -3,7 +3,7 @@ function knobHTML(name, label, cls) {
   return `<div class="knob-wrap"><div class="knob ${cls || ""}" data-knob="${name}" role="slider" tabindex="0" aria-label="${label}"><div class="cap"></div><div class="ptr"></div></div><div class="lbl">${label}</div></div>`;
 }
 function deckHTML(id) {
-  const opts = `<option value="">— Tu tema / YouTube / Spotify —</option>` +
+  const opts = `<option value="">— Tu tema / YouTube —</option>` +
     DEMOS.map(d => `<option value="${d.id}">${d.title} · ${d.bpm} PPM</option>`).join("");
   return `
   <span class="screw" style="top:8px;left:8px"></span><span class="screw" style="top:8px;right:8px"></span>
@@ -17,19 +17,11 @@ function deckHTML(id) {
     <input type="text" data-el="ytUrl" placeholder="Pega enlace de YouTube…" aria-label="Enlace de YouTube bandeja ${id.toUpperCase()}">
     <button class="load-btn" data-el="ytLoad" type="button">▶ YouTube</button>
   </div>
-  <div class="yt-row sp-row">
-    <input type="text" data-el="spUrl" placeholder="Pega enlace de Spotify…" aria-label="Enlace de Spotify bandeja ${id.toUpperCase()}">
-    <button class="load-btn sp-btn" data-el="spLoad" type="button">▶ Spotify</button>
-  </div>
   </div>
   <div class="embed-boxes">
   <div class="yt-box" data-el="ytBox" hidden>
     <div data-el="ytPlayer"></div>
     <div class="yt-note"><b>YouTube en esta bandeja:</b> reproducir/pausa, buscar en la onda, marcas rápidas, bucle y volumen/fundido cruzado. Ecualizador, filtro, tempo, sincronización y rayado solo funcionan con tu música descargada.</div>
-  </div>
-  <div class="yt-box sp-box" data-el="spBox" hidden>
-    <div data-el="spPlayer"></div>
-    <div class="yt-note sp-note"><b>Spotify en esta bandeja:</b> sin Premium, Spotify solo deja escuchar un avance de unos 30 segundos en reproductores incrustados como este (en su aplicación gratuita suena entera con anuncios, pero eso no se puede traer a otra web). Solo va reproducir/pausa con el botón ▶ de la bandeja o dentro del reproductor de Spotify. Spotify no deja controlar su volumen desde la mesa: el volumen del canal, el fundido cruzado, el ecualizador, el tempo, el rayado, las marcas y la preescucha en cascos no le afectan, y no entra en la grabación. Con Premium y la sesión iniciada en este navegador puede sonar entera.</div>
   </div>
   </div>
   <div class="silk-row"><span>Bandeja ${id.toUpperCase()}</span><span>Plato · Vinilo</span></div>

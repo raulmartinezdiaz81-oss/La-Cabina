@@ -11,7 +11,6 @@ function newDeck(id, demoId) {
     padMode: "hot", loop: { on: false, start: 0, end: 0, beats: 0, pendingIn: null },
     sync: false, source: null, nodes: {}, els: {}, dirtyWave: true,
     yt: null, ytId: null, ytPos: 0, ytReady: false,
-    sp: null, spCtrl: null, spPos: 0, spReady: false,
     trim: 0, eq: { hi: 0, mid: 0, low: 0 }, filter: 0, fader: .85, cueMon: false
   };
 }

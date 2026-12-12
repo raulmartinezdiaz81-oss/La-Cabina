@@ -7,7 +7,7 @@
    vista previa todo va dentro de index.html). */
 "use strict";
 
-const VERSION = "la-cabina-v10-2026-12-12-compartir";
+const VERSION = "la-cabina-v11-2026-12-12";
 const AMBITO = self.registration.scope;
 const RAIZ = AMBITO.endsWith("/assets/")
   ? AMBITO.slice(0, -"assets/".length)
@@ -39,7 +39,6 @@ const SHELL = [
   RAIZ + "js/16-grabacion.js",
   RAIZ + "js/17-bucle-visual.js",
   RAIZ + "js/18-teclado-arranque.js",
-  RAIZ + "js/20-spotify.js",
   RAIZ + "js/19-pantalla-instalacion.js"
 ];
 
@@ -71,7 +70,7 @@ self.addEventListener("fetch", (evento) => {
   if (peticion.method !== "GET") return;
 
   const url = new URL(peticion.url);
-  /* YouTube, Spotify, fuentes y demás servicios externos: red directa, sin caché. */
+  /* YouTube, fuentes y demás servicios externos: red directa, sin caché. */
   if (url.origin !== self.location.origin) return;
 
   /* La página: primero red (así llega la versión nueva) y, si no hay

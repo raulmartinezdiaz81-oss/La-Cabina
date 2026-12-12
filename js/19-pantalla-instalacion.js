@@ -200,7 +200,7 @@ async function copiarEnlaceCabina() {
 $("#compartirBtn").addEventListener("click", async () => {
   const datos = {
     title: "La Cabina",
-    text: "Te comparto La Cabina 🎧 Mi mesa de DJ para el móvil: mezcla tu música descargada o enlaces de YouTube y Spotify en dos bandejas, con marcas rápidas y preescucha en cascos. Ábrela, gírala a horizontal e instálatela como aplicación:",
+    text: "Te comparto La Cabina 🎧 Mi mesa de DJ para el móvil: mezcla tu música descargada o enlaces de YouTube en dos bandejas, con marcas rápidas y preescucha en cascos. Ábrela, gírala a horizontal e instálatela como aplicación:",
     url: URL_CABINA
   };
   if (navigator.share && (!navigator.canShare || navigator.canShare(datos))) {

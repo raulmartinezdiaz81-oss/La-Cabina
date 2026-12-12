@@ -19,8 +19,8 @@ function wireRecorder() {
     btn.classList.add("recording"); link.hidden = true;
     recTimer = setInterval(() => { lbl.textContent = "Grabando " + fmtTime((Date.now() - recStart) / 1000) + " · parar"; }, 500);
     lbl.textContent = "Grabando 0:00 · parar";
-    const externos = Object.values(decks).filter(d => (d.yt || d.sp) && d.playing)
-      .map(d => d.sp ? "Spotify" : "YouTube");
+    const externos = Object.values(decks).filter(d => d.yt && d.playing)
+      .map(() => "YouTube");
     toast(externos.length
       ? "Grabando… ojo: " + externos.join(" y ") + " no entra en la grabación"
       : "Grabando la mezcla…");
