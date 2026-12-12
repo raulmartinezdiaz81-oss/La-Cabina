@@ -1,6 +1,6 @@
 # La Cabina
 
-Controladora DJ web de dos bandejas, estilo DDJ-400, totalmente en castellano y pensada para que parezca y se comporte como hardware real. Funciona en el navegador, en móvil y en ordenador, y se puede **instalar como aplicación** (PWA) en el móvil: queda con su icono, se abre a pantalla completa en horizontal con la mesa ajustada exacta a la pantalla y abre sin conexión.
+Controladora DJ web de dos bandejas, estilo DDJ-400, totalmente en castellano y pensada para que parezca y se comporte como hardware real. Funciona en el navegador, en móvil y en ordenador, y se puede **instalar como aplicación** (PWA) en el móvil: queda con su icono, se abre como una aplicación (modo independiente; la pantalla completa se pide con su botón) y al girar a horizontal la mesa se ajusta exacta a la pantalla. Abre sin conexión.
 
 **Web en vivo:** https://raulmartinezdiaz81-oss.github.io/La-Cabina/
 
@@ -23,7 +23,8 @@ Controladora DJ web de dos bandejas, estilo DDJ-400, totalmente en castellano y 
 1. Abre https://raulmartinezdiaz81-oss.github.io/La-Cabina/ en **Chrome**.
 2. Pulsa **«⬇ Instalar La Cabina»** arriba y confirma con **«Instalar»**.
 3. Si no aparece la instalación automática: menú **⋮** de Chrome → **«Instalar aplicación»** (o «Añadir a pantalla de inicio») → **«Instalar»**.
-4. Ábrela desde su icono: se abre a pantalla completa en horizontal.
+4. Ábrela desde su icono, gira el móvil a horizontal y, si quieres quitar las barras, pulsa «⛶ Pantalla completa».
+5. Si tenías instalada una versión anterior que no abría al tocar el icono, desinstálala primero (mantén pulsado el icono → Desinstalar) y vuelve a instalarla desde la web: el paquete instalado guarda el modo de apertura antiguo y no se actualiza solo.
 
 ## Estructura del proyecto
 
@@ -55,7 +56,8 @@ js/
   19-pantalla-instalacion.js Ajuste exacto a la pantalla, pantalla completa e instalación (PWA)
 sw.js                       Service worker: app shell en caché para abrir sin conexión
 assets/
-  manifest.webmanifest      Manifiesto de la aplicación instalable (La Cabina, horizontal, pantalla completa)
+manifest.webmanifest        Manifiesto de la aplicación instalable (La Cabina, modo independiente, en la raíz)
+  manifest.webmanifest      Copia del manifiesto en assets/ por compatibilidad
   icono.svg                 Icono de la aplicación (SVG)
   icono-maskable.svg        Icono recortable (maskable) para Android
 docs/

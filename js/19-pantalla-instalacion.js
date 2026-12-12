@@ -38,17 +38,21 @@ function ajustarMesaForzada() {
     Object.values(decks).forEach(d => d.dirtyWave = true);
     return;
   }
+  /* Al abrir la app instalada, visualViewport puede dar 0 un instante:
+     se cae a innerWidth/innerHeight y nunca se escala a 0 (mesa invisible). */
   const vv = window.visualViewport;
-  const ancho = vv ? vv.width : window.innerWidth;
-  const alto = vv ? vv.height : window.innerHeight;
+  const ancho = (vv && vv.width > 0) ? vv.width : (window.innerWidth || 960);
+  const alto = (vv && vv.height > 0) ? vv.height : (window.innerHeight || 480);
   const vertical = !esHorizontal();
   document.body.classList.toggle("mesa-vertical", vertical);
   if (vertical) cerrarMusica();
   /* La mesa se dibuja a 960px de diseño; su alto real manda en la escala. */
   const altoMesa = stage.offsetHeight || 480;
-  const escala = vertical
+  const escalaBruta = vertical
     ? ancho / 960
     : Math.min(ancho / 960, alto / altoMesa);
+  const escala = Math.min(1.5, Math.max(0.2,
+    Number.isFinite(escalaBruta) && escalaBruta > 0 ? escalaBruta : 0.4));
   document.body.style.setProperty("--mesa-scale", escala);
   wrap.style.height = vertical ? (altoMesa * escala) + "px" : "";
   Object.values(decks).forEach(d => d.dirtyWave = true);
@@ -127,7 +131,7 @@ window.addEventListener("appinstalled", () => {
   avisoInstalacion = null;
   instalarAyuda.hidden = true;
   refrescarInstallBtn();
-  toast("La Cabina instalada: ábrela desde su icono, a pantalla completa en horizontal");
+  toast("La Cabina instalada: ábrela desde su icono y gira el móvil a horizontal");
 });
 async function pedirInstalacion() {
   if (!avisoInstalacion) return false;
@@ -162,6 +166,8 @@ document.addEventListener("keydown", e => {
 refrescarInstallBtn();
 if (esInstalada()) {
   setTimeout(() => toast("La Cabina instalada: gira a horizontal y la mesa se ajusta exacta a tu pantalla"), 600);
+  /* Reajustes tras el arranque instalado, por si las medidas llegan tarde. */
+  [120, 350, 800, 1600].forEach(ms => setTimeout(ajustarMesaForzada, ms));
 }
 
 /* ================= Service worker: uso sin conexión =================
@@ -196,5 +202,7 @@ wireMixer();
 wireRecorder();
 wireLibrary();
 ajustarMesaForzada();
+[120, 350, 800].forEach(ms => setTimeout(ajustarMesaForzada, ms));
+window.addEventListener("load", () => setTimeout(ajustarMesaForzada, 60));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarMesaForzada);
 requestAnimationFrame(frame);

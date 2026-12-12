@@ -1,1 +1,42 @@
-{"background_color":"#000000","categories":["music","entertainment"],"description":"Mesa de DJ de dos bandejas: mezcla tu música descargada o enlaces de YouTube, con marcas rápidas y preescucha en cascos.","dir":"ltr","display":"fullscreen","display_override":["fullscreen","standalone","minimal-ui"],"icons":[{"purpose":"any","sizes":"any","src":"icono.svg","type":"image/svg+xml"},{"purpose":"maskable","sizes":"any","src":"icono-maskable.svg","type":"image/svg+xml"}],"id":"../index.html","lang":"es","name":"La Cabina","orientation":"landscape","scope":"../","short_name":"La Cabina","start_url":"../index.html","theme_color":"#000000"}
+{
+  "name": "La Cabina",
+  "short_name": "La Cabina",
+  "id": "../",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": [
+    "music",
+    "entertainment"
+  ],
+  "description": "Mesa de DJ de dos bandejas: mezcla tu música descargada o enlaces de YouTube, con marcas rápidas y preescucha en cascos.",
+  "icons": [
+    {
+      "src": "icono.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icono.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icono-maskable.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

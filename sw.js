@@ -7,7 +7,7 @@
    vista previa todo va dentro de index.html). */
 "use strict";
 
-const VERSION = "la-cabina-v7-2026-12-12";
+const VERSION = "la-cabina-v8-2026-12-12";
 const AMBITO = self.registration.scope;
 const RAIZ = AMBITO.endsWith("/assets/")
   ? AMBITO.slice(0, -"assets/".length)
@@ -16,6 +16,7 @@ const RAIZ = AMBITO.endsWith("/assets/")
 const SHELL = [
   RAIZ,
   RAIZ + "index.html",
+  RAIZ + "manifest.webmanifest",
   RAIZ + "assets/manifest.webmanifest",
   RAIZ + "assets/icono.svg",
   RAIZ + "assets/icono-maskable.svg",
@@ -73,36 +74,56 @@ self.addEventListener("fetch", (evento) => {
   if (url.origin !== self.location.origin) return;
 
   /* La página: primero red (así llega la versión nueva) y, si no hay
-     conexión, la copia guardada de la mesa. */
+     conexión, la copia guardada. La respuesta de reserva está
+     GARANTIZADA: nunca se devuelve undefined, que en la aplicación
+     instalada dejaba el toque en el icono sin abrir nada. */
   if (peticion.mode === "navigate") {
     evento.respondWith(
       fetch(peticion)
         .then((respuesta) => {
-          const copia = respuesta.clone();
-          caches.open(VERSION).then((cache) => cache.put(RAIZ + "index.html", copia));
+          if (respuesta && respuesta.ok) {
+            const copia = respuesta.clone();
+            caches.open(VERSION)
+              .then((cache) => cache.put(RAIZ + "index.html", copia))
+              .catch(() => null);
+          }
           return respuesta;
         })
-        .catch(() =>
-          caches.match(RAIZ + "index.html", { ignoreSearch: true })
-            .then((guardada) => guardada || caches.match(RAIZ, { ignoreSearch: true }))
-        )
+        .catch(async () => {
+          const guardada =
+            (await caches.match(RAIZ + "index.html", { ignoreSearch: true })) ||
+            (await caches.match(RAIZ, { ignoreSearch: true }));
+          if (guardada) return guardada;
+          return new Response(
+            "<!doctype html><html lang=\"es\"><meta charset=\"utf-8\">" +
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+            "<title>La Cabina</title>" +
+            "<body style=\"background:#000;color:#fff;font-family:sans-serif;" +
+            "display:grid;place-items:center;min-height:100dvh;margin:0;text-align:center\">" +
+            "<div><h1>La Cabina</h1><p>Sin conexión y sin copia guardada todavía.</p>" +
+            "<p><a style=\"color:#ff8c1a\" href=\"" + RAIZ + "\">Volver a intentarlo</a></p></div>",
+            { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }
+          );
+        })
     );
     return;
   }
 
-  /* Resto del app shell (manifest, iconos): caché primero y
-     actualización en segundo plano. */
+  /* Resto del app shell: caché primero y actualización en segundo plano.
+     Si no hay copia ni red, respuesta 504 explícita, nunca undefined. */
   evento.respondWith(
     caches.match(peticion, { ignoreSearch: true }).then((guardada) => {
       const red = fetch(peticion)
         .then((respuesta) => {
           if (respuesta && respuesta.ok) {
             const copia = respuesta.clone();
-            caches.open(VERSION).then((cache) => cache.put(peticion, copia));
+            caches.open(VERSION)
+              .then((cache) => cache.put(peticion, copia))
+              .catch(() => null);
           }
           return respuesta;
         })
-        .catch(() => guardada);
+        .catch(() => guardada || new Response("", { status: 504, statusText: "Sin conexión" }));
       return guardada || red;
     })
   );
